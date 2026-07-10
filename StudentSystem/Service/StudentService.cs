@@ -97,14 +97,14 @@ namespace StudentSystem.Service
 
                 if (int.TryParse(Console.ReadLine()?.Trim(), out int yearLevel))
                 {
-                    switch (yearLevel)
+                    return yearLevel switch
                     {
-                        case 1: return YearLevel.Freshman;
-                        case 2: return YearLevel.Sophomore;
-                        case 3: return YearLevel.Junior;
-                        case 4: return YearLevel.Senior;
-                        default: Console.WriteLine("Invalid year level."); break;
-                    }
+                        1 => YearLevel.Freshman,
+                        2 => YearLevel.Sophomore,
+                        3 => YearLevel.Junior,
+                        4 => YearLevel.Senior,
+                        _ => throw new ArgumentOutOfRangeException("Invalid year level.")
+                    };
                 } else
                 {
                     Console.WriteLine("Invalid input. Please select from 1-4.");
